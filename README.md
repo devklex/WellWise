@@ -54,6 +54,11 @@ ExileCore2\Plugins\Source\WellWise
 
 Then reload/compile source plugins in ExileCore2.
 
+## Compatibility
+
+- Builds on ExileCore2's .NET 10 builds (261201 and later, which use Hexa.NET.ImGui) and on the older .NET 8 builds (ImGui.NET). The project file picks the right one from the ExileCore2 folder, so there is nothing to set.
+- The tier data matches Path of Exile 2 1.0 (game data of 14 December 2026), including the Tower Shield, Crest Shield and Targe item classes that replaced Shield.
+
 ## Settings
 
 - `Enable`: turns the plugin on/off.
