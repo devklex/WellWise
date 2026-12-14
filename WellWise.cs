@@ -13,7 +13,6 @@ using ExileCore2;
 using ExileCore2.PoEMemory;
 using ExileCore2.PoEMemory.Elements;
 using ExileCore2.PoEMemory.MemoryObjects;
-using ImGuiNET;
 using RectangleF = ExileCore2.Shared.RectangleF;
 
 namespace WellWise;

@@ -1,6 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <exileCore2Package>$(MSBuildThisFileDirectory)..\..\..\</exileCore2Package>
+  </PropertyGroup>
+  <PropertyGroup>
+    <!--
+      ExileCore2 runs on .NET 10 and ships Hexa.NET.ImGui from its 261201 build; a plugin built for .NET 8 does not
+      compile against that ExileCore2.dll (CS1705). Older builds run on .NET 8 with ImGui.NET. The host folder says
+      which one this is, so the same source builds on both.
+    -->
+    <HostHasHexaImGui Condition="Exists('$(exileCore2Package)\Hexa.NET.ImGui.dll')">true</HostHasHexaImGui>
+    <TargetFramework Condition="'$(HostHasHexaImGui)' == 'true'">net10.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(HostHasHexaImGui)' != 'true'">net8.0-windows</TargetFramework>
     <OutputType>Library</OutputType>
     <UseWindowsForms>true</UseWindowsForms>
     <PlatformTarget>x64</PlatformTarget>
@@ -12,24 +22,30 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>bin\</OutputPath>
   </PropertyGroup>
-  <PropertyGroup>
-    <exileCore2Package>$(MSBuildThisFileDirectory)..\..\..\</exileCore2Package>
-  </PropertyGroup>
   <ItemGroup>
     <Compile Remove="tests\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="ExileCore2">
-      <HintPath>$(exileCore2Package)ExileCore2.dll</HintPath>
+      <HintPath>$(exileCore2Package)\ExileCore2.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="GameOffsets2">
-      <HintPath>$(exileCore2Package)GameOffsets2.dll</HintPath>
+      <HintPath>$(exileCore2Package)\GameOffsets2.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
-  <ItemGroup>
+  <!-- The sources name no ImGui namespace; they get the host's one from the global using. -->
+  <ItemGroup Condition="'$(HostHasHexaImGui)' == 'true'">
+    <Reference Include="Hexa.NET.ImGui">
+      <HintPath>$(exileCore2Package)\Hexa.NET.ImGui.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Using Include="Hexa.NET.ImGui" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(HostHasHexaImGui)' != 'true'">
     <PackageReference Include="ImGui.NET" Version="1.90.0.1" />
+    <Using Include="ImGuiNET" />
   </ItemGroup>
   <ItemGroup>
     <None Include="data\**\*.json" CopyToOutputDirectory="PreserveNewest" />
