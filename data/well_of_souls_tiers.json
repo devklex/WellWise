@@ -723,7 +723,7 @@
                   },
                   {
                       "id":  "repoe_desecrated_AbyssMod1HSwordUlamanSuffixReadyStanceMovementPenaltyReduction",
-                      "label":  "(14-22)% increased Movement Speed Penalty while Readied",
+                      "label":  "(22-14)% reduced Movement Speed Penalty while Readied",
                       "itemClassContains":  [
                                                 "One Hand Sword"
                                             ],
@@ -1452,7 +1452,7 @@
                   },
                   {
                       "id":  "repoe_desecrated_AbyssMod2HSwordUlamanSuffixReadyStanceMovementPenaltyReduction",
-                      "label":  "(20-30)% increased Movement Speed Penalty while Readied",
+                      "label":  "(30-20)% reduced Movement Speed Penalty while Readied",
                       "itemClassContains":  [
                                                 "Two Hand Sword"
                                             ],
